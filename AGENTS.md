@@ -1,7 +1,8 @@
 # CLAUDE.md
 
-Repo orientation. General coding, git and deploy rules are in my global
-CLAUDE.md; this file only covers what's specific to this repo.
+Repo orientation. My global CLAUDE.md holds my general coding rules; the
+working style below is repeated here so tools without it (cloud sessions,
+other agents) follow it too.
 
 ## What this is
 
@@ -42,13 +43,21 @@ npm run preview      # serve the built dist/ locally
 title: "Post title"
 date: "2026-01-01T00:00:00.000Z"
 excerpt: "One-line summary (optional)."
-thumbnail: "./assets/<slug>/card.png"   # co-located under src/posts/assets/<slug>/
+thumbnail: "./assets/<slug>/card.png"   # or card.jpg; co-located under src/posts/assets/<slug>/
 draft: true                             # optional: shown in dev, excluded from build
 ---
 ```
 
-Use PNG thumbnails, because LinkedIn link previews don't support webp. Images
+Thumbnails must be PNG or JPG, never webp or SVG: the card file is used as-is
+for `og:image`, and LinkedIn link previews don't support webp or SVG. Images
 inside posts are optimized to webp at build time.
+
+### Publishing checklist
+
+1. Remove `draft: true` (`npm run drafts` lists what's still a draft).
+2. Card thumbnail is PNG or JPG.
+3. `npm run build` passes.
+4. Merge to `main`; Netlify deploys it.
 
 ## Theme system (read before touching colors)
 
@@ -76,6 +85,16 @@ Gotchas:
 - The Cloudflare Web Analytics beacon in `Root.astro` is only injected on
   production builds (`import.meta.env.PROD`).
 
-## Repo-specific conventions
+## Working style
 
-- Extra branch prefixes: `post/` new post · `edit/` edits to existing content.
+- **Commits:** one-line message, no body. Start with the kind of change
+  (`Added` / `Updated` / `Fixed` / `Removed` / `Renamed` / `Refactored`) and
+  say what changed, e.g. `Added RSS category tags`. Author under the owner's
+  name alone: no `Co-Authored-By`, `Claude-Session` or "Generated with Claude
+  Code" lines in commits or PR bodies.
+- **Branches:** `<prefix>/<short-kebab-description>`, no AI-tool prefixes
+  (rename an auto-assigned `claude/...` branch where possible). Prefixes:
+  `post/` new post · `edit/` edits to existing content · `feat/` · `fix/` ·
+  `style/` theme/CSS · `refactor/` · `docs/` · `chore/` deps/tooling.
+- **Comments:** sparingly. Orienting header comments, and one-liners only for
+  the non-obvious. No comments restating the code.
