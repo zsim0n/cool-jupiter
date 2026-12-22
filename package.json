@@ -25,5 +25,12 @@
     "_": "Implicit dependencies - CDN inclusions in Layout",
     "@picocss/pico": "^2.0.6",
     "@tabler/icons-webfont": "^3.31.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.2"
+    }
   }
 }
